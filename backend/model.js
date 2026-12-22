@@ -5,7 +5,8 @@ const UserSchema = new mongoose.Schema({
   email: { type: String, unique: true },
   password: String,
   skillsOffered: [String],
-  skillsWanted: [String]
+  skillsWanted: [String],
+  discoverable: { type: Boolean, default: false },
 });
 
 module.exports = mongoose.model("User", UserSchema);

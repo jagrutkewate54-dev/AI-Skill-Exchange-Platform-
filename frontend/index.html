@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skill Exchange</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="matching.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<header><div class="bar">
+  <div class="brand"><span class="mark" aria-hidden="true">⇄</span>Skill Exchange</div>
+  <button id="exit" class="soft" hidden>Sign out</button>
+</div></header>
+<main>
+<section id="welcome">
+  <div class="hero">
+    <div class="eyebrow"><i></i> Peer learning</div>
+    <h1>Teach a skill.<br><em>Learn another.</em></h1>
+    <p>Find someone who wants to learn what you know and can teach you what you’re curious about.</p>
+    <div class="swap" aria-label="Example exchange between Python and design">
+      <div class="tile code"><strong>&lt;/&gt;</strong> Python</div>
+      <div class="arrows" aria-hidden="true">⟶<br>⟵</div>
+      <div class="tile art"><strong>✿</strong> Design</div>
+    </div>
+  </div>
+  <div class="entry">
+    <div class="tabs"><button id="login" aria-pressed="true">Sign in</button><button id="register" aria-pressed="false">Create account</button></div>
+    <h2 id="title">Welcome back</h2>
+    <form id="auth">
+      <label id="nameRow" hidden>Display name<input name="name" maxlength="60" autocomplete="name" placeholder="Your name"></label>
+      <label>Email address<input type="email" name="email" required maxlength="254" autocomplete="email" placeholder="you@example.com"></label>
+      <label>Password<input type="password" name="password" required autocomplete="current-password" placeholder="Enter password"></label>
+      <p role="alert" id="error"></p>
+      <button class="primary" id="submit">Sign in →</button>
+    </form>
+    <button class="demo" id="demo">Explore the demo ↗</button>
+    <small>Sample profiles · No account needed</small>
+  </div>
+</section>
+<section id="dashboard" hidden>
+  <div class="eyebrow" id="mode"></div>
+  <h1 id="greeting"></h1>
+  <div class="grid">
+    <form id="editor" class="panel">
+      <h2>My skills</h2>
+      <p>Type a skill and press Enter or +. Add up to 12 per list.</p>
+      <div id="fields"></div>
+      <label class="check"><input type="checkbox" id="visible">Show my display name and shared skills to matches</label>
+      <button class="primary" id="save">Save changes</button>
+      <div role="status" id="status"></div>
+    </form>
+    <div class="results">
+      <div class="row"><h2>Mutual matches <span id="count"></span></h2><button class="soft" id="refresh">Refresh</button></div>
+      <p>Each person can teach you something and learn from you in return.</p>
+      <div id="matches" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+<noscript>Enable JavaScript to access Skill Exchange.</noscript>
+</main>
+</body></html>

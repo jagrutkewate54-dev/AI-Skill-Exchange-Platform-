@@ -1,39 +1,31 @@
-const express = require("express");
+const router = require("express").Router();
 const bcrypt = require("bcryptjs");
-const jwt = require("jsonwebtoken");
 const User = require("./model");
+const {session,authenticate,profile} = require("./session");
 
-const router = express.Router();
+function credentials(req,res,next) {
+  const {email,password} = req.body || {};
+  if (typeof email !== "string" || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) ||
+      typeof password !== "string" || !password || Buffer.byteLength(password) > 72) {
+    return res.status(400).json({error:"Enter a valid email and a password up to 72 bytes."});
+  }
+  req.email = email.trim().toLowerCase();
+  next();
+}
 
-// Register
-router.post("/register", async (req, res) => {
-  const { name, email, password } = req.body;
-
-  const hashed = await bcrypt.hash(password, 10);
-
-  const user = await User.create({
-    name,
-    email,
-    password: hashed,
-  });
-
-  res.json(user);
+router.post("/register",credentials,async (req,res) => {
+  const {name,password} = req.body;
+  if (typeof name !== "string" || !name.trim() || name.length > 60 || password.length < 8)
+    return res.status(400).json({error:"Enter your name and at least 8 password characters."});
+  const user = await User.create({name:name.trim(),email:req.email,password:await bcrypt.hash(password,10)});
+  res.status(201).json(session(user));
 });
 
-// Login
-router.post("/login", async (req, res) => {
-  const { email, password } = req.body;
-
-  const user = await User.findOne({ email });
-  if (!user) return res.status(400).send("User not found");
-
-  const match = await bcrypt.compare(password, user.password);
-  if (!match) return res.status(400).send("Wrong password");
-
-  const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET);
-
-  res.json({ token });
+router.post("/login",credentials,async (req,res) => {
+  const user = await User.findOne({email:req.email});
+  if (!user || !(await bcrypt.compare(req.body.password,user.password)))
+    return res.status(401).json({error:"Incorrect email or password."});
+  res.json(session(user));
 });
-
+router.get("/me",authenticate,(req,res)=>res.json(profile(req.user)));
 module.exports = router;
-
